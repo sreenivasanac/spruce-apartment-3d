@@ -3,7 +3,7 @@
 // Name every significant mesh/group (obj.name) so tools/measure.mjs can find it.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { m, ENV, ROOMS, LAUNDRY as L, CLOSET as C, SHOE_CLOSET } from '../dimensions.js';
+import { m, ENV, ROOMS, LAUNDRY as L, CLOSET as C, SHOE_CLOSET, BED_CLOSET } from '../dimensions.js';
 import { MAT } from '../materials.js';
 import { box, boxAt, cyl, group, place } from '../lib/build.js';
 
@@ -244,7 +244,7 @@ function laundry() {
 export function build() {
   MAT.pine.map.rotation = Math.PI / 2; // grain (canvas U) along the rod's length (cylinder V)
   const b = ROOMS.bedCloset.r, l = ROOMS.linen.r, c = ROOMS.coat.r;
-  const bed = shelfRod('closets:bedroom', b[0], b[1], 0, b[2] - b[0]); // along x against the plan-up back wall
+  const bed = shelfRod('closets:bedroom', b[0], b[1], 0, b[2] - b[0], { ...C, shelfTop: BED_CLOSET.rodElev + C.rod.centreBelowShelf + C.shelfT }); // along x against the plan-up back wall
   const linen = shelfRod('closets:linen', l[0], l[3], 90, l[3] - l[1]); // along y against the plan-left back wall
   const S = SHOE_CLOSET, shelfTop = S.rodElev + S.shelfAboveRod + C.shelfT; // shoe closet: rod + shelf heights from the user's tape measure
   const coat = shelfRod('closets:coat', c[0], c[3], 90, c[3] - c[1], { ...C, shelfTop, rod: { ...C.rod, centreBelowShelf: shelfTop - C.shelfT - S.rodElev, out: S.rodOut } });

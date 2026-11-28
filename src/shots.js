@@ -48,6 +48,8 @@ export const SHOTS = {
   // shoe closet (spruce_apt_photos/shoe-room/photo 4.jpeg): from the dining area, louvered W/D door on the left, entry door on the right wall
   shoeCloset: { pos: [150, 52, 60], target: [100, 26, 42], vfov: UW_P, portrait: true, doors: { coatCloset: 'left' }, note: 'shoe closet, left half open (as photographed)' },
   shoeClosetRight: { pos: [150, 52, 60], target: [100, 26, 42], vfov: UW_P, portrait: true, doors: { coatCloset: 'right' }, note: 'shoe closet, right half open' },
+  // bedroom closet cutaway (front wall + mirror doors hidden): organizer slot at the right end, rod at 72"; add &organizer=1..4
+  closetOrganizer: { pos: [112, 215, 50], target: [126, 140, 42], vfov: 58, portrait: true, hide: ['door:bedClosetDoors', 'wall:bedcloset-front'], note: 'bedroom closet organizer options, cutaway' },
   shoeRack: { pos: [170, 24, 42], target: [80, 24, 38], vfov: 48, portrait: true, hide: ['door:coatCloset', 'wall:hall-wall'], note: 'cutaway elevation of the shoe closet (front wall + doors hidden): rack, rod, shelf; add &rack=10 for the full-height rack' },
   // ---- overviews ----
   living: { pos: [160, 150, 64], target: [290, 290, 30], vfov: 75 },

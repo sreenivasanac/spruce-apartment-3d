@@ -251,13 +251,15 @@ export const LAUNDRY = {
 // Closet shelf + rod (IMG_3938 bedroom closet, IMG_3940 linen): white painted shelf on wall cleats, natural pine rod below.
 // Shoe closet (spruce_apt_photos/shoe-room): rod 68" to its centre (user), shelf ~3.5" above it, rod ~12" off the back wall (estimates)
 export const SHOE_CLOSET = { rodElev: 68, shelfAboveRod: 3.25, rodOut: 12 };
+// Bedroom closet: rod centre 72" off the floor (user's tape, 2026-11-27); the shelf sits on it as in IMG_3938. The rod stays (rental).
+export const BED_CLOSET = { rodElev: 72 };
 
 export const CLOSET = {
   shelfTop: 69, shelfD: 12, shelfT: 0.75, noseR: 0.25,
   cleat: { h: 3.5, t: 0.75 }, // 1x4 cleats on back + side walls; side cleats carry the rod sockets
   rod: { dia: 1.3125, centreBelowShelf: 2.6, out: 10.5 }, socket: { dia: 2.4, t: 0.5 },
   bracket: { padW: 3, plateW: 1.1, plateH: 6.5, plateT: 0.12, strutFoot: 1, arm: 11, strutDia: 0.45, minSpan: 48 }, // centre shelf-and-rod bracket on spans >= minSpan
-  panel: { w: 14.5, h: 30, proud: 0.75, top: 60, x0: 114.5, doorInset: 0.9, cornerR: 0.15,
+  panel: { w: 14.5, h: 30, proud: 0.75, top: 66.35, x0: 114.5, doorInset: 0.9, cornerR: 0.15, // top ASSUMED: kept the IMG_3938 gap under the bracket after the rod moved up to 72"
     door: { t: 0.12, r: 0.05 }, latch: { w: 0.9, h: 0.55, t: 0.06, inset: 1.6, at: [0.22, -0.2] }, // at = fractions of door height from centre
     hinge: { l: 1, r: 0.12, at: [0.36, 0, -0.36] }, label: { w: 1.5, h: 0.7, t: 0.04, insetX: 1.8, insetY: 1.6 } }, // load centre, bedroom-closet back wall
 };
@@ -332,6 +334,19 @@ export const CABINETS = {
   anchor: [310.5 - 0.6, 301 - 0.6 - 2], // plan inches: back-corner of the cabinet nearest the balcony
 };
 
+// ---------------------------------------------------------------- bedroom-closet organizer options (folded clothes; user is choosing one)
+// Sizes + prices from the Amazon listings (2026-11-27). kind picks the builder in src/furniture/closetOrganizer.js.
+export const ORGANIZERS = [
+  { kind: 'wireShelf', title: 'BestOffice 5-tier wire shelf on wheels', short: 'Wire shelf', w: 30, d: 14, h: 60, tiers: 5, caster: 3, price: 19.89,
+    note: 'Rolls out to reach the breaker panel. Seller adds ~$20 shipping', url: 'https://www.amazon.com/dp/B07P38T5MV' },
+  { kind: 'cubes', title: 'C&AHOME 8-cube wire grid', short: 'Wire cubes', w: 24.8, d: 12.4, h: 48.4, cols: 2, rows: 4, price: 26.39,
+    note: '11.8" cubes, 22 lb each. Leaves ~5" beside it', url: 'https://www.amazon.com/dp/B0D96KMMXL' },
+  { kind: 'fabricBins', title: 'DIMJ steel-frame fabric bins, 2 x 6-pack', short: 'Fabric bins', w: 22.8, d: 12.6, h: 59, cols: 2, rows: 6, bin: { w: 11.4, h: 9.84 }, price: 89.28,
+    note: 'Open-front stacking bins, fold flat. Two 6-packs at $44.64', url: 'https://www.amazon.com/dp/B0GBVFV7R4' },
+  { kind: 'baskets', title: 'Yociyoga 6-tier stackable wire baskets', short: 'Wire baskets', w: 15.7, d: 11.8, h: 52.2, rows: 6, bin: { w: 15.7, h: 8.7 }, price: 49.99,
+    note: 'Wide-mouth baskets; 14" left beside it for the suitcase', url: 'https://www.amazon.com/dp/B0DS68KYFS' },
+];
+
 /** Finished-floor elevation (inches) at plan point x,y: carpet stands proud in the bedroom + its closet, the deck sits lower. */
 export function floorAt(x, y) {
   if (y > ENV.d) return -DECK.floorDrop;
@@ -392,6 +407,10 @@ export const FURNITURE = {
     baseH: 3, bodyInset: 0.8, wallT: 0.9, postW: 2.2, lidT: 1.5, lidLip: 1.8, lidOver: 0.6, backH: 40.6, plankPitch: 3.4, doorT: 1.2, handle: { h: 5.5, proj: 1.4 } }, // ~ from the listing/seller photos
   // VACLIFE-style 10-tier metal shoe rack (spruce_apt_photos/shoe-rack-1): 32.2 W x 11.8 D x 68.5 H, shelves 6.7" apart (listing images).
   // In the shoe closet, back against the furred back wall (0.6" baseboard stand-off), centred under the rod. Front faces the closet doors (+x).
+  // Folded-clothes organizer for the right end of the bedroom closet (spruce_apt_photos/organise_inside_mirror_cupboard): one slot, click to cycle
+  // the options. Origin = back corner against the right side wall; every option sits 0.6" off the back wall (baseboard) and 1" off the side wall.
+  // Space (user's tape): 30" wide x ~20" deep, under the rod (72" centre). Prices = Amazon, 2026-11-27.
+  closetOrganizer: { pos: [148 - 1, 132.5 + 0.6], rot: 0 },
   shoeRack: { w: 32.2, d: 11.8, h: 68.5, pitch: 6.7, bottom: 1.6, tiersMax: 10, tiers: 9, post: 0.63, rail: 0.5, connH: 1.1, pairs: [2, 2, 2, 2, 2, 2, 2, 2, 2, 1],
     pos: [74.5 + 0.6 + 0.15 + 11.8 / 2, 24], rot: 90 } // +0.15: the plastic feet stick out past the posts, // tiers: 9 fits under the rod; 10 (full height) clashes — click the rack to compare
 };

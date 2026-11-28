@@ -21,6 +21,7 @@ const ABOUT = {
   cabinet: ['Storage cabinet', ''],
   shed: ['Deck storage shed', 'Size from the manufacturer spec sheet'],
   shoeRack: ['Shoe rack', 'Size from the product listing'],
+  closetOrganizer: ['Closet organizer', ''],
 };
 const MAX_GAP = 120, STEP = 0.5; // inches: clearance is searched in half-inch steps up to 10 ft
 const SLACK = 2; // inches trimmed off each end of the probe strip (see gap())
@@ -32,6 +33,10 @@ function describe(obj) {
   if (key === 'cabinet') {
     const o = obj.userData.options[obj.userData.index];
     return o ? { name: `Cabinet ${o.letter} · ${o.info.title}`, note: o.info.finish, ...o.info } : null;
+  }
+  if (key === 'closetOrganizer') {
+    const { letter, info: O } = obj.userData.options[obj.userData.index];
+    return { ...O, name: `Organizer ${letter} · ${O.title}`, note: `$${O.price} · ≈${obj.userData.capacity} folded tees · ${O.note}` };
   }
   const D = FURNITURE[key];
   if (key === 'shoeRack') { const fit = obj.userData.fit; return { name: `${name} · ${fit.tiers} tiers`, note: fit.fits ? `Clears the closet rod by ${inches(fit.clearanceBelowRod)}` : `Hits the closet rod by ${inches(-fit.clearanceBelowRod)}`, w: D.w, d: D.d, h: fit.height }; }
